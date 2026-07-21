@@ -1,0 +1,79 @@
+weather_data <- data.frame(
+  Month = factor(c("Jan","Feb","Mar","Apr","May","Jun",
+                   "Jul","Aug","Sep","Oct","Nov","Dec"),
+                 levels = c("Jan","Feb","Mar","Apr","May","Jun",
+                            "Jul","Aug","Sep","Oct","Nov","Dec")),
+  Temperature = c(18, 21, 25, 30, 35, 33, 31, 30, 29, 27, 23, 19),
+  Rainfall = c(15, 20, 25, 40, 60, 120, 210, 180, 130, 70, 30, 20),
+  Humidity = c(55, 58, 60, 65, 70, 82, 88, 86, 80, 72, 65, 58)
+)
+
+Display Dataset
+print("Weather Dataset")
+print(weather_data)
+
+Summary Statistics
+print("Temperature Summary")
+summary(weather_data$Temperature)
+
+print("Rainfall Summary")
+summary(weather_data$Rainfall)
+
+print("Humidity Summary")
+summary(weather_data$Humidity)
+
+ Calculate Average Values
+cat("Average Temperature =", mean(weather_data$Temperature), "°C\n")
+cat("Average Rainfall =", mean(weather_data$Rainfall), "mm\n")
+cat("Average Humidity =", mean(weather_data$Humidity), "%\n")
+
+ Highest Temperature
+highest_temp <- weather_data[which.max(weather_data$Temperature), ]
+cat("Highest Temperature:", highest_temp$Month, "-", highest_temp$Temperature, "°C\n")
+
+Highest Rainfall
+highest_rain <- weather_data[which.max(weather_data$Rainfall), ]
+cat("Highest Rainfall:", highest_rain$Month, "-", highest_rain$Rainfall, "mm\n")
+
+Line Chart - Temperature Trend
+ggplot(weather_data, aes(x = Month, y = Temperature, group = 1)) +
+  geom_line(color = "red", linewidth = 1.2) +
+  geom_point(color = "blue", size = 3) +
+  labs(
+    title = "Monthly Temperature Trend",
+    x = "Month",
+    y = "Temperature (°C)"
+  ) +
+  theme_minimal()
+
+ Bar Chart - Rainfall
+ggplot(weather_data, aes(x = Month, y = Rainfall, fill = Month)) +
+  geom_bar(stat = "identity") +
+  labs(
+    title = "Monthly Rainfall",
+    x = "Month",
+    y = "Rainfall (mm)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+ Line Chart - Humidity Trend
+ggplot(weather_data, aes(x = Month, y = Humidity, group = 1)) +
+  geom_line(color = "darkgreen", linewidth = 1.2) +
+  geom_point(color = "orange", size = 3) +
+  labs(
+    title = "Monthly Humidity Trend",
+    x = "Month",
+    y = "Humidity (%)"
+  ) +
+  theme_minimal()
+
+ Scatter Plot - Temperature vs Rainfall
+ggplot(weather_data, aes(x = Temperature, y = Rainfall)) +
+  geom_point(color = "purple", size = 4) +
+  labs(
+    title = "Temperature vs Rainfall",
+    x = "Temperature (°C)",
+    y = "Rainfall (mm)"
+  ) +
+  theme_minimal()
